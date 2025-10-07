@@ -13,17 +13,28 @@ public class FrmProducto extends JFrame {
     public JTable tabla;
     public JButton btnAgregar, btnActualizar, btnEliminar, btnLimpiar;
     public JTextField txtId, txtNombre, txtPrecio, txtStock, txtBuscar;
+    public AbstractButton btnModificar;
     private DefaultTableModel modelo;
 
     public FrmProducto() {
         setTitle("Gestión de Productos");
-        setSize(750, 500);
+        setSize(800, 600);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(10, 10));
 
-        // ======= PANEL DE FORMULARIO =======
-        JPanel panelFormulario = new JPanel(new GridLayout(5, 2, 10, 10));
+        // ======= PANEL SUPERIOR (BUSCAR + FORMULARIO) =======
+        JPanel panelSuperior = new JPanel(new BorderLayout(10, 10));
+
+        // --- PANEL DE BUSCAR ---
+        JPanel panelBuscar = new JPanel(new BorderLayout(5, 5));
+        panelBuscar.setBorder(BorderFactory.createTitledBorder("Buscar Producto"));
+        txtBuscar = new JTextField();
+        panelBuscar.add(new JLabel("Buscar:"), BorderLayout.WEST);
+        panelBuscar.add(txtBuscar, BorderLayout.CENTER);
+
+        // --- PANEL DE FORMULARIO ---
+        JPanel panelFormulario = new JPanel(new GridLayout(4, 2, 10, 10));
         panelFormulario.setBorder(BorderFactory.createTitledBorder("Datos del Producto"));
 
         txtId = new JTextField();
@@ -31,7 +42,6 @@ public class FrmProducto extends JFrame {
         txtNombre = new JTextField();
         txtPrecio = new JTextField();
         txtStock = new JTextField();
-        txtBuscar = new JTextField();
 
         panelFormulario.add(new JLabel("ID:"));
         panelFormulario.add(txtId);
@@ -42,8 +52,19 @@ public class FrmProducto extends JFrame {
         panelFormulario.add(new JLabel("Stock:"));
         panelFormulario.add(txtStock);
 
+        // Agregar buscar + formulario al panel superior
+        panelSuperior.add(panelBuscar, BorderLayout.NORTH);
+        panelSuperior.add(panelFormulario, BorderLayout.CENTER);
+
+        // ======= PANEL DE TABLA =======
+        modelo = new DefaultTableModel(new String[]{"ID", "Nombre", "Precio", "Stock"}, 0);
+        tabla = new JTable(modelo);
+        JPanel panelTabla = new JPanel(new BorderLayout());
+        panelTabla.setBorder(BorderFactory.createTitledBorder("Lista de Productos"));
+        panelTabla.add(new JScrollPane(tabla), BorderLayout.CENTER);
+
         // ======= PANEL DE BOTONES =======
-        JPanel panelBotones = new JPanel(new FlowLayout());
+        JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 10));
         btnAgregar = new JButton("Agregar");
         btnActualizar = new JButton("Actualizar");
         btnEliminar = new JButton("Eliminar");
@@ -54,24 +75,10 @@ public class FrmProducto extends JFrame {
         panelBotones.add(btnEliminar);
         panelBotones.add(btnLimpiar);
 
-        // ======= PANEL DE TABLA =======
-        modelo = new DefaultTableModel(new String[]{"ID", "Nombre", "Precio", "Stock"}, 0);
-        tabla = new JTable(modelo);
-
-        JPanel panelTabla = new JPanel(new BorderLayout());
-        panelTabla.setBorder(BorderFactory.createTitledBorder("Lista de Productos"));
-        panelTabla.add(new JScrollPane(tabla), BorderLayout.CENTER);
-
-        // ======= PANEL DE BUSCAR =======
-        JPanel panelBuscar = new JPanel(new BorderLayout(5, 5));
-        panelBuscar.add(new JLabel("Buscar:"), BorderLayout.WEST);
-        panelBuscar.add(txtBuscar, BorderLayout.CENTER);
-
-        // ======= AGREGAR A LA VISTA =======
-        add(panelFormulario, BorderLayout.NORTH);
+        // ======= AGREGAR TODO A LA VISTA =======
+        add(panelSuperior, BorderLayout.NORTH);
         add(panelTabla, BorderLayout.CENTER);
         add(panelBotones, BorderLayout.SOUTH);
-        add(panelBuscar, BorderLayout.PAGE_START);
 
         // ======= Iniciar controlador =======
         new ProductoController(this);
@@ -97,6 +104,7 @@ public class FrmProducto extends JFrame {
         return p;
     }
 
+    // === Obtener ID de producto seleccionado ===
     public int obtenerIdSeleccionado() {
         int fila = tabla.getSelectedRow();
         if (fila != -1) {
@@ -105,6 +113,7 @@ public class FrmProducto extends JFrame {
         return 0;
     }
 
+    // === Limpiar campos ===
     public void limpiarCampos() {
         txtId.setText("");
         txtNombre.setText("");
@@ -112,6 +121,7 @@ public class FrmProducto extends JFrame {
         txtStock.setText("");
     }
 
+    // === Texto de búsqueda ===
     public String getTextoBusqueda() {
         return txtBuscar.getText();
     }

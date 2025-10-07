@@ -9,9 +9,9 @@ import java.sql.DriverManager;
 
 public class ConexionBD {
 
-    private static final String URL = "jdbc:mysql://localhost:3306/bd_tienda";
+    private static final String URL = "jdbc:mysql://localhost:3308/bd_carniceria";
     private static final String USER =  "root";
-    private static final String PASS = "valery2025";
+    private static final String PASS = "12345678";
 
     public static Connection getConexion() {
         Connection con = null;
